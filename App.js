@@ -6,7 +6,8 @@ export default function App() {
   const [count, setCount] = useState(0);
 
   const tang = () => setCount((c) => c + 1);
-  const giam = () => setCount((c) => c - 1);
+  const tangNam = () => setCount((c) => c + 5);
+  const giam = () => setCount((c) => Math.max(0, c - 1));
   const datLai = () => setCount(0);
 
   return (
@@ -14,6 +15,10 @@ export default function App() {
       <Text style={styles.title}>Bộ đếm</Text>
 
       <Text style={styles.count}>{count}</Text>
+
+      <Text style={styles.message}>
+        {count >= 10 ? 'Đã đạt mục tiêu' : 'Tiếp tục cố gắng'}
+      </Text>
 
       <View style={styles.row}>
         <Pressable
@@ -30,6 +35,13 @@ export default function App() {
           <Text style={styles.buttonText}>+</Text>
         </Pressable>
       </View>
+
+      <Pressable
+        style={({ pressed }) => [styles.plusFiveButton, pressed && styles.pressed]}
+        onPress={tangNam}
+      >
+        <Text style={styles.buttonText}>+5</Text>
+      </Pressable>
 
       <Pressable
         style={({ pressed }) => [styles.resetButton, pressed && styles.pressed]}
@@ -63,9 +75,24 @@ const styles = StyleSheet.create({
     color: '#111827',
     marginBottom: 32,
   },
+  message: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#374151',
+    marginBottom: 24,
+  },
   row: {
     flexDirection: 'row',
     gap: 20,
+    marginBottom: 24,
+  },
+  plusFiveButton: {
+    width: 120,
+    height: 56,
+    borderRadius: 12,
+    backgroundColor: '#22C55E',
+    alignItems: 'center',
+    justifyContent: 'center',
     marginBottom: 24,
   },
   button: {
